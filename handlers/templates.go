@@ -17,7 +17,12 @@ var homeTemplate string = `<!DOCTYPE html>
             --background-end: #e8f2f9;
             --card-background: #ffffff;
             --shadow-color: rgba(0, 0, 0, 0.1);
-            --transition-speed: 0.3s;
+            --transition-speed: 0.25s;
+            --transition-fast: 0.15s;
+            --transition-slow: 0.4s;
+            --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+            --ease-smooth: cubic-bezier(0.23, 1, 0.32, 1);
         }
 
         body {
@@ -31,6 +36,20 @@ var homeTemplate string = `<!DOCTYPE html>
             position: relative;
             min-height: 100vh;
             padding-bottom: 80px;
+            opacity: 0;
+            animation: fadeInBody 0.4s var(--ease-smooth) forwards;
+            will-change: opacity, transform;
+        }
+
+        @keyframes fadeInBody {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 10px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
         }
 
         h1 {
@@ -56,6 +75,21 @@ var homeTemplate string = `<!DOCTYPE html>
             border-radius: 15px;
             box-shadow: 0 4px 6px var(--shadow-color);
             backdrop-filter: blur(10px);
+            opacity: 0;
+            transform: translate3d(0, -20px, 0);
+            animation: slideInHeader 0.5s var(--ease-smooth) 0.1s forwards;
+            will-change: opacity, transform;
+        }
+
+        @keyframes slideInHeader {
+            from {
+                opacity: 0;
+                transform: translate3d(0, -20px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
         }
 
         .header-image, .footer-image, .slack-image, .github-image {
@@ -135,8 +169,8 @@ var homeTemplate string = `<!DOCTYPE html>
         }
 
         .stat-item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px var(--shadow-color);
+            transform: translate3d(0, -2px, 0) scale(1.01);
+            transition: transform var(--transition-fast) var(--ease-smooth);
         }
 
         .stat-icon {
@@ -153,14 +187,36 @@ var homeTemplate string = `<!DOCTYPE html>
             margin: 20px 0;
             border-radius: 12px;
             box-shadow: 0 4px 6px var(--shadow-color);
-            transition: all var(--transition-speed) ease;
+            transition: transform var(--transition-fast) var(--ease-smooth);
             position: relative;
             overflow: hidden;
             backdrop-filter: blur(10px);
             background: rgba(255, 255, 255, 0.95);
-            display: flex;              /* Add this */
-            flex-direction: column;     /* Add this */
-            justify-content: space-between;  /* Add this */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            opacity: 0;
+            transform: translate3d(0, 20px, 0);
+            animation: slideInCard 0.4s var(--ease-smooth) forwards;
+            will-change: opacity, transform;
+        }
+
+        .subject-card:nth-child(1) { animation-delay: 0.1s; }
+        .subject-card:nth-child(2) { animation-delay: 0.15s; }
+        .subject-card:nth-child(3) { animation-delay: 0.2s; }
+        .subject-card:nth-child(4) { animation-delay: 0.25s; }
+        .subject-card:nth-child(5) { animation-delay: 0.3s; }
+        .subject-card:nth-child(n+6) { animation-delay: 0.35s; }
+
+        @keyframes slideInCard {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 20px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
         }
 
         .subject-card::before {
@@ -176,8 +232,8 @@ var homeTemplate string = `<!DOCTYPE html>
         }
 
         .subject-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 15px var(--shadow-color);
+            transform: translate3d(0, -4px, 0) scale(1.01);
+            transition: transform var(--transition-fast) var(--ease-smooth);
         }
 
         .subject-card:hover::before {
@@ -414,15 +470,32 @@ var homeTemplate string = `<!DOCTYPE html>
             border: 2px solid var(--primary-light);
             border-radius: 25px;
             outline: none;
-            transition: all var(--transition-speed) ease;
+            transition: transform var(--transition-fast) var(--ease-smooth), width var(--transition-speed) var(--ease-smooth);
             background-color: var(--card-background);
             box-shadow: 0 2px 4px var(--shadow-color);
+            opacity: 0;
+            transform: translate3d(0, 15px, 0);
+            animation: slideInSearch 0.4s var(--ease-smooth) 0.2s forwards;
+            will-change: opacity, transform;
+        }
+
+        @keyframes slideInSearch {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 15px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
         }
 
         .search-input:focus {
             border-color: var(--primary-color);
             box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
             width: 85%;
+            transform: translate3d(0, 0, 0) scale(1.01);
+            transition: transform var(--transition-fast) var(--ease-smooth), width var(--transition-speed) var(--ease-smooth);
         }
 
         .search-input::placeholder {
@@ -454,7 +527,37 @@ var homeTemplate string = `<!DOCTYPE html>
             display: none;
             opacity: 0;
             transform: translateY(20px);
-            transition: all var(--transition-speed) ease;
+            transition: all var(--transition-speed) var(--ease-out);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s var(--ease-smooth) forwards;
+        }
+
+        .fade-out {
+            animation: fadeOut 0.2s var(--ease-smooth) forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 8px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+            to {
+                opacity: 0;
+                transform: translate3d(0, -8px, 0);
+            }
         }
 
         @media (max-width: 768px) {
@@ -817,38 +920,61 @@ var homeTemplate string = `<!DOCTYPE html>
             const noResults = document.getElementById('no-results');
             let visibleCount = 0;
             
+            // Add fade-out animation to current visible elements
+            if (subjectConfigs.style.display !== 'none') {
+                subjectConfigs.classList.add('fade-out');
+            }
+            if (!noResults.classList.contains('hidden')) {
+                noResults.classList.add('fade-out');
+            }
+            
             // Hide subjects container by default
-            subjectConfigs.style.display = 'none';
-            noResults.classList.add('hidden');
+            setTimeout(() => {
+                subjectConfigs.style.display = 'none';
+                subjectConfigs.classList.remove('fade-out');
+                noResults.classList.add('hidden');
+                noResults.classList.remove('fade-out');
+            }, 200);
             
             if (filter === '') {
                 // If no search term, only show global config
-                globalConfig.style.display = 'block';
+                setTimeout(() => {
+                    globalConfig.style.display = 'block';
+                    globalConfig.classList.add('fade-in');
+                }, 200);
                 return;
             }
 
             // If there's a search term, hide global config and show subjects container
             globalConfig.style.display = 'none';
-            subjectConfigs.style.display = 'block';
             
-            for (let i = 0; i < cards.length; i++) {
-                const subjectName = cards[i].querySelector('.subject-name');
-                if (subjectName) {
-                    const txtValue = subjectName.textContent || subjectName.innerText;
-                    if (txtValue.toUpperCase().indexOf(filter) > -1) {
-                        cards[i].style.display = '';
-                        visibleCount++;
-                    } else {
-                        cards[i].style.display = 'none';
+            setTimeout(() => {
+                subjectConfigs.style.display = 'block';
+                subjectConfigs.classList.add('fade-in');
+                
+                for (let i = 0; i < cards.length; i++) {
+                    const subjectName = cards[i].querySelector('.subject-name');
+                    if (subjectName) {
+                        const txtValue = subjectName.textContent || subjectName.innerText;
+                        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                            cards[i].style.display = '';
+                            cards[i].classList.add('fade-in');
+                            visibleCount++;
+                        } else {
+                            cards[i].style.display = 'none';
+                            cards[i].classList.remove('fade-in');
+                        }
                     }
                 }
-            }
 
-            if (visibleCount === 0) {
-                noResults.classList.remove('hidden');
-            } else {
-                noResults.classList.add('hidden');
-            }
+                if (visibleCount === 0) {
+                    noResults.classList.remove('hidden');
+                    noResults.classList.add('fade-in');
+                } else {
+                    noResults.classList.add('hidden');
+                    noResults.classList.remove('fade-in');
+                }
+            }, 200);
         }
 
         // Call filterSubjects on page load to set initial state
@@ -883,7 +1009,12 @@ var schemaTemplate string = `<!DOCTYPE html>
             --background-end: #e8f2f9;
             --card-background: #ffffff;
             --shadow-color: rgba(0, 0, 0, 0.1);
-            --transition-speed: 0.3s;
+            --transition-speed: 0.25s;
+            --transition-fast: 0.15s;
+            --transition-slow: 0.4s;
+            --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+            --ease-smooth: cubic-bezier(0.23, 1, 0.32, 1);
         }
 
         body {
@@ -897,6 +1028,20 @@ var schemaTemplate string = `<!DOCTYPE html>
             min-height: 100vh;
             position: relative;
             padding-bottom: 80px;
+            opacity: 0;
+            animation: fadeInBody 0.4s var(--ease-smooth) forwards;
+            will-change: opacity, transform;
+        }
+
+        @keyframes fadeInBody {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 10px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
         }
         .test-buttons-container {
             display: flex;
@@ -915,6 +1060,21 @@ var schemaTemplate string = `<!DOCTYPE html>
             box-shadow: 0 4px 6px var(--shadow-color);
             backdrop-filter: blur(10px);
             position: relative;
+            opacity: 0;
+            transform: translate3d(0, -20px, 0);
+            animation: slideInHeader 0.5s var(--ease-smooth) 0.1s forwards;
+            will-change: opacity, transform;
+        }
+
+        @keyframes slideInHeader {
+            from {
+                opacity: 0;
+                transform: translate3d(0, -20px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
         }
 
         .header-image, .footer-image, .slack-image, .github-image {
@@ -978,14 +1138,31 @@ var schemaTemplate string = `<!DOCTYPE html>
             cursor: pointer;
             font-size: 1em;
             font-weight: 600;
-            transition: all var(--transition-speed) ease;
+            transition: transform var(--transition-fast) var(--ease-smooth);
             box-shadow: 0 2px 4px var(--shadow-color);
-            margin-bottom: 25 px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .test-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.4s var(--ease-smooth);
+        }
+
+        .test-button:hover::before {
+            left: 100%;
         }
 
         .back-button:hover, .test-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px var(--shadow-color);
+            transform: translate3d(0, -2px, 0) scale(1.01);
+            transition: transform var(--transition-fast) var(--ease-smooth);
         }
 
         .back-button:active, .test-button:active {
@@ -1001,6 +1178,32 @@ var schemaTemplate string = `<!DOCTYPE html>
             position: relative;
             display: flex;
             flex-direction: column;
+            transition: transform var(--transition-fast) var(--ease-smooth);
+            opacity: 0;
+            transform: translate3d(0, 20px, 0);
+            animation: slideInCard 0.4s var(--ease-smooth) forwards;
+            will-change: opacity, transform;
+        }
+
+        .schema-card:nth-child(1) { animation-delay: 0.2s; }
+        .schema-card:nth-child(2) { animation-delay: 0.25s; }
+        .schema-card:nth-child(3) { animation-delay: 0.3s; }
+        .schema-card:nth-child(n+4) { animation-delay: 0.35s; }
+
+        @keyframes slideInCard {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 20px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        .schema-card:hover {
+            transform: translate3d(0, -3px, 0) scale(1.005);
+            transition: transform var(--transition-fast) var(--ease-smooth);
         }
         .schema-content {
             background: #f8f8f8;
@@ -1182,6 +1385,9 @@ var schemaTemplate string = `<!DOCTYPE html>
             <div class="left-button">
                 <button class="test-button" onclick="testSchema('{{$.SubjectName}}', {{.Version}}, {{.Id}})">Test against this schema</button>
             </div>
+            <div class="right-button">
+                <button class="test-button" onclick="handleValidatePayload(this)">Test against this payload</button>
+            </div>
         </div>
         <div class="property">
             <span class="property-label">Version:</span>
@@ -1219,6 +1425,18 @@ var schemaTemplate string = `<!DOCTYPE html>
                                  '&version=' + encodeURIComponent(version) + 
                                  '&id=' + encodeURIComponent(id);
         }
+        function handleValidatePayload(buttonElement) {
+        // Find the schema content within the same schema-card
+        const schemaCard = buttonElement.closest('.schema-card');
+        const schemaPre = schemaCard.querySelector('.schema-content pre');
+        const schemaContent = schemaPre.textContent;
+        
+        console.log("handleValidatePayload called with schema:", schemaContent);
+        sessionStorage.setItem('schemaToValidate', schemaContent);
+        sessionStorage.setItem('topicName', '{{$.SubjectName}}');  // Store the topic name
+        window.location.href = '/validate-payload';
+    }
+
     </script>
 </body>
 </html>`
@@ -1240,7 +1458,12 @@ var testSchemaTemplate string = `<!DOCTYPE html>
             --background-end: #e8f2f9;
             --card-background: #ffffff;
             --shadow-color: rgba(0, 0, 0, 0.1);
-            --transition-speed: 0.3s;
+            --transition-speed: 0.25s;
+            --transition-fast: 0.15s;
+            --transition-slow: 0.4s;
+            --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+            --ease-smooth: cubic-bezier(0.23, 1, 0.32, 1);
             
             /* Badge Colors */
             --badge-success-bg: #e3f9e5;
@@ -1268,6 +1491,20 @@ var testSchemaTemplate string = `<!DOCTYPE html>
             min-height: 100vh;
             position: relative;
             padding-bottom: 80px;
+            opacity: 0;
+            animation: fadeInBody 0.4s var(--ease-smooth) forwards;
+            will-change: opacity, transform;
+        }
+
+        @keyframes fadeInBody {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 10px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
         }
 
         .header-container {
@@ -1279,6 +1516,21 @@ var testSchemaTemplate string = `<!DOCTYPE html>
             box-shadow: 0 4px 6px var(--shadow-color);
             backdrop-filter: blur(10px);
             position: relative;
+            opacity: 0;
+            transform: translate3d(0, -20px, 0);
+            animation: slideInHeader 0.5s var(--ease-smooth) 0.1s forwards;
+            will-change: opacity, transform;
+        }
+
+        @keyframes slideInHeader {
+            from {
+                opacity: 0;
+                transform: translate3d(0, -20px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
         }
 
         .header-image, .footer-image, .slack-image, .github-image {
@@ -1339,6 +1591,21 @@ var testSchemaTemplate string = `<!DOCTYPE html>
             padding: 20px;
             margin: 20px 0;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translate3d(0, 20px, 0);
+            animation: slideInContainer 0.4s var(--ease-smooth) 0.2s forwards;
+            will-change: opacity, transform;
+        }
+
+        @keyframes slideInContainer {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 20px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
         }
 
         .test-form {
@@ -1378,6 +1645,14 @@ var testSchemaTemplate string = `<!DOCTYPE html>
             font-family: monospace;
             font-size: 14px;
             resize: vertical;
+            transition: transform var(--transition-fast) var(--ease-smooth), border-color var(--transition-fast) var(--ease-smooth);
+        }
+
+        textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.1);
+            transform: translate3d(0, 0, 0) scale(1.005);
+            outline: none;
         }
 
         .submit-button {
@@ -1389,14 +1664,36 @@ var testSchemaTemplate string = `<!DOCTYPE html>
             cursor: pointer;
             font-size: 1em;
             font-weight: 600;
-            transition: all var(--transition-speed) ease;
+            transition: transform var(--transition-fast) var(--ease-smooth);
             box-shadow: 0 2px 4px var(--shadow-color);
             align-self: flex-start;
+            position: relative;
+            overflow: hidden;
         }
 
-        .submit-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px var(--shadow-color);
+        .submit-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.4s var(--ease-smooth);
+        }
+
+        .submit-button:hover::before {
+            left: 100%;
+        }
+
+        .submit-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .submit-button:hover:not(:disabled) {
+            transform: translate3d(0, -2px, 0) scale(1.01);
         }
 
         .submit-button:active {
@@ -1410,6 +1707,25 @@ var testSchemaTemplate string = `<!DOCTYPE html>
             border-radius: 8px;
             border-left: 4px solid var(--primary-color);
             display: none;
+            opacity: 0;
+            transform: translate3d(0, 15px, 0);
+            transition: opacity var(--transition-speed) var(--ease-smooth);
+        }
+
+        .result-container.show {
+            display: block;
+            animation: slideInResult 0.3s var(--ease-smooth) forwards;
+        }
+
+        @keyframes slideInResult {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 15px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
         }
 
         .result-title {
@@ -1743,12 +2059,12 @@ var testSchemaTemplate string = `<!DOCTYPE html>
             let statusBadgeClass = "icon-badge-none";
             // Handle both numeric status codes and string status messages
             if (typeof data.http_status === 'number') {
-                if (data.http_status >= 400) {
-                    statusBadgeClass = "icon-badge-false";
-                } else if (data.http_status >= 300) {
-                    statusBadgeClass = "icon-badge-warning";
-                } else if (data.http_status >= 200) {
-                    statusBadgeClass = "icon-badge-true";
+            if (data.http_status >= 400) {
+                statusBadgeClass = "icon-badge-false";
+            } else if (data.http_status >= 300) {
+                statusBadgeClass = "icon-badge-warning";
+            } else if (data.http_status >= 200) {
+                statusBadgeClass = "icon-badge-true";
                 }
             } else if (data.http_status === "Request not sent") {
                 statusBadgeClass = "icon-badge-warning";
@@ -1760,7 +2076,7 @@ var testSchemaTemplate string = `<!DOCTYPE html>
                 errorBadgeClass = "icon-badge-false";
             } else if (typeof data.error_code === 'string') {
                 if (data.error_code === "SCHEMA_VALIDATION_SUCCESS") {
-                    errorBadgeClass = "icon-badge-true";
+                errorBadgeClass = "icon-badge-true";
                 } else if (data.error_code === "INVALID_JSON") {
                     errorBadgeClass = "icon-badge-warning";
                 } else {
@@ -1814,8 +2130,10 @@ var testSchemaTemplate string = `<!DOCTYPE html>
             document.getElementById('messageResult').innerHTML = 
                 '<span class="icon-badge ' + messageBadgeClass + '">' + messageDisplay + '</span>';
 
-            // Show the result container
-            document.getElementById('resultContainer').style.display = 'block';
+            // Show the result container with animation
+            const resultContainer = document.getElementById('resultContainer');
+            resultContainer.style.display = 'block';
+            resultContainer.classList.add('show');
         }
         
 function testPayload() {

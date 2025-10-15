@@ -15,7 +15,12 @@
             --background-end: #e8f2f9;
             --card-background: #ffffff;
             --shadow-color: rgba(0, 0, 0, 0.1);
-            --transition-speed: 0.3s;
+            --transition-speed: 0.25s;
+            --transition-fast: 0.15s;
+            --transition-slow: 0.4s;
+            --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+            --ease-smooth: cubic-bezier(0.23, 1, 0.32, 1);
         }
 
         body {
@@ -29,6 +34,20 @@
             position: relative;
             min-height: 100vh;
             padding-bottom: 80px;
+            opacity: 0;
+            animation: fadeInBody 0.4s var(--ease-smooth) forwards;
+            will-change: opacity, transform;
+        }
+
+        @keyframes fadeInBody {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 10px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
         }
 
         h1 {
@@ -54,6 +73,21 @@
             border-radius: 15px;
             box-shadow: 0 4px 6px var(--shadow-color);
             backdrop-filter: blur(10px);
+            opacity: 0;
+            transform: translate3d(0, -20px, 0);
+            animation: slideInHeader 0.5s var(--ease-smooth) 0.1s forwards;
+            will-change: opacity, transform;
+        }
+
+        @keyframes slideInHeader {
+            from {
+                opacity: 0;
+                transform: translate3d(0, -20px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
         }
 
         .header-image, .footer-image, .slack-image, .github-image {
@@ -133,8 +167,8 @@
         }
 
         .stat-item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px var(--shadow-color);
+            transform: translate3d(0, -2px, 0) scale(1.01);
+            transition: transform var(--transition-fast) var(--ease-smooth);
         }
 
         .stat-icon {
@@ -151,14 +185,36 @@
             margin: 20px 0;
             border-radius: 12px;
             box-shadow: 0 4px 6px var(--shadow-color);
-            transition: all var(--transition-speed) ease;
+            transition: transform var(--transition-fast) var(--ease-smooth);
             position: relative;
             overflow: hidden;
             backdrop-filter: blur(10px);
             background: rgba(255, 255, 255, 0.95);
-            display: flex;              /* Add this */
-            flex-direction: column;     /* Add this */
-            justify-content: space-between;  /* Add this */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            opacity: 0;
+            transform: translate3d(0, 20px, 0);
+            animation: slideInCard 0.4s var(--ease-smooth) forwards;
+            will-change: opacity, transform;
+        }
+
+        .subject-card:nth-child(1) { animation-delay: 0.1s; }
+        .subject-card:nth-child(2) { animation-delay: 0.15s; }
+        .subject-card:nth-child(3) { animation-delay: 0.2s; }
+        .subject-card:nth-child(4) { animation-delay: 0.25s; }
+        .subject-card:nth-child(5) { animation-delay: 0.3s; }
+        .subject-card:nth-child(n+6) { animation-delay: 0.35s; }
+
+        @keyframes slideInCard {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 20px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
         }
 
         .subject-card::before {
@@ -174,8 +230,8 @@
         }
 
         .subject-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 15px var(--shadow-color);
+            transform: translate3d(0, -4px, 0) scale(1.01);
+            transition: transform var(--transition-fast) var(--ease-smooth);
         }
 
         .subject-card:hover::before {
@@ -412,15 +468,32 @@
             border: 2px solid var(--primary-light);
             border-radius: 25px;
             outline: none;
-            transition: all var(--transition-speed) ease;
+            transition: transform var(--transition-fast) var(--ease-smooth), width var(--transition-speed) var(--ease-smooth);
             background-color: var(--card-background);
             box-shadow: 0 2px 4px var(--shadow-color);
+            opacity: 0;
+            transform: translate3d(0, 15px, 0);
+            animation: slideInSearch 0.4s var(--ease-smooth) 0.2s forwards;
+            will-change: opacity, transform;
+        }
+
+        @keyframes slideInSearch {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 15px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
         }
 
         .search-input:focus {
             border-color: var(--primary-color);
             box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
             width: 85%;
+            transform: translate3d(0, 0, 0) scale(1.01);
+            transition: transform var(--transition-fast) var(--ease-smooth), width var(--transition-speed) var(--ease-smooth);
         }
 
         .search-input::placeholder {
@@ -452,7 +525,37 @@
             display: none;
             opacity: 0;
             transform: translateY(20px);
-            transition: all var(--transition-speed) ease;
+            transition: all var(--transition-speed) var(--ease-out);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s var(--ease-smooth) forwards;
+        }
+
+        .fade-out {
+            animation: fadeOut 0.2s var(--ease-smooth) forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 8px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+            to {
+                opacity: 0;
+                transform: translate3d(0, -8px, 0);
+            }
         }
 
         @media (max-width: 768px) {
@@ -815,38 +918,61 @@
             const noResults = document.getElementById('no-results');
             let visibleCount = 0;
             
+            // Add fade-out animation to current visible elements
+            if (subjectConfigs.style.display !== 'none') {
+                subjectConfigs.classList.add('fade-out');
+            }
+            if (!noResults.classList.contains('hidden')) {
+                noResults.classList.add('fade-out');
+            }
+            
             // Hide subjects container by default
-            subjectConfigs.style.display = 'none';
-            noResults.classList.add('hidden');
+            setTimeout(() => {
+                subjectConfigs.style.display = 'none';
+                subjectConfigs.classList.remove('fade-out');
+                noResults.classList.add('hidden');
+                noResults.classList.remove('fade-out');
+            }, 200);
             
             if (filter === '') {
                 // If no search term, only show global config
-                globalConfig.style.display = 'block';
+                setTimeout(() => {
+                    globalConfig.style.display = 'block';
+                    globalConfig.classList.add('fade-in');
+                }, 200);
                 return;
             }
 
             // If there's a search term, hide global config and show subjects container
             globalConfig.style.display = 'none';
-            subjectConfigs.style.display = 'block';
             
-            for (let i = 0; i < cards.length; i++) {
-                const subjectName = cards[i].querySelector('.subject-name');
-                if (subjectName) {
-                    const txtValue = subjectName.textContent || subjectName.innerText;
-                    if (txtValue.toUpperCase().indexOf(filter) > -1) {
-                        cards[i].style.display = '';
-                        visibleCount++;
-                    } else {
-                        cards[i].style.display = 'none';
+            setTimeout(() => {
+                subjectConfigs.style.display = 'block';
+                subjectConfigs.classList.add('fade-in');
+                
+                for (let i = 0; i < cards.length; i++) {
+                    const subjectName = cards[i].querySelector('.subject-name');
+                    if (subjectName) {
+                        const txtValue = subjectName.textContent || subjectName.innerText;
+                        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                            cards[i].style.display = '';
+                            cards[i].classList.add('fade-in');
+                            visibleCount++;
+                        } else {
+                            cards[i].style.display = 'none';
+                            cards[i].classList.remove('fade-in');
+                        }
                     }
                 }
-            }
 
-            if (visibleCount === 0) {
-                noResults.classList.remove('hidden');
-            } else {
-                noResults.classList.add('hidden');
-            }
+                if (visibleCount === 0) {
+                    noResults.classList.remove('hidden');
+                    noResults.classList.add('fade-in');
+                } else {
+                    noResults.classList.add('hidden');
+                    noResults.classList.remove('fade-in');
+                }
+            }, 200);
         }
 
         // Call filterSubjects on page load to set initial state
